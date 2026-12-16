@@ -1,0 +1,7 @@
+# HTTPS on port 443 only. With a domain, Caddy gets a real certificate (TLS-ALPN, no port 80 needed).
+# Without one, it serves the IP address with a self-signed certificate.
+{$CC_SITE_ADDRESS} {
+	{$CC_TLS_DIRECTIVE}
+	encode gzip
+	reverse_proxy api:8000
+}
