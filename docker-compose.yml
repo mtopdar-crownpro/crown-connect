@@ -1,0 +1,25 @@
+# Local and single-server deployment. Copy .env.example to .env and set real secrets first.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: crown
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-crown}
+      POSTGRES_DB: crown
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crown"]
+      interval: 5s
+      retries: 10
+  redis:
+    image: redis:7
+  api:
+    build: ./backend
+    env_file: .env
+    environment:
+      CC_DATABASE_URL: postgresql+psycopg://crown:${POSTGRES_PASSWORD:-crown}@db:5432/crown
+    depends_on:
+      db: {condition: service_healthy}
+    ports: ["8000:8000"]
+volumes:
+  pgdata:

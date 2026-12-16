@@ -1,0 +1,2366 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Crown Connect API",
+    "description": "One API for the Crown Connect jewellery community app (spec sections 5-7).",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "ops"
+        ],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/register": {
+      "post": {
+        "tags": [
+          "identity"
+        ],
+        "summary": "Register",
+        "operationId": "register_v1_auth_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/login": {
+      "post": {
+        "tags": [
+          "identity"
+        ],
+        "summary": "Login",
+        "operationId": "login_v1_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/refresh": {
+      "post": {
+        "tags": [
+          "identity"
+        ],
+        "summary": "Refresh",
+        "operationId": "refresh_v1_auth_refresh_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me": {
+      "get": {
+        "tags": [
+          "identity"
+        ],
+        "summary": "Me",
+        "operationId": "me_v1_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/me/preferences": {
+      "put": {
+        "tags": [
+          "identity"
+        ],
+        "summary": "Update Preferences",
+        "operationId": "update_preferences_v1_me_preferences_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreferencesIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/me/organisations": {
+      "get": {
+        "tags": [
+          "identity"
+        ],
+        "summary": "My Organisations",
+        "operationId": "my_organisations_v1_me_organisations_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MembershipOut"
+                  },
+                  "type": "array",
+                  "title": "Response My Organisations V1 Me Organisations Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/organisations": {
+      "post": {
+        "tags": [
+          "identity"
+        ],
+        "summary": "Create Organisation",
+        "operationId": "create_organisation_v1_organisations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrganisationIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganisationOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/markets": {
+      "get": {
+        "tags": [
+          "rates"
+        ],
+        "summary": "List Markets",
+        "operationId": "list_markets_v1_markets_get",
+        "parameters": [
+          {
+            "name": "city",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "City"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "State"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MarketOut"
+                  },
+                  "title": "Response List Markets V1 Markets Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/rates/latest": {
+      "get": {
+        "tags": [
+          "rates"
+        ],
+        "summary": "Latest",
+        "operationId": "latest_v1_rates_latest_get",
+        "parameters": [
+          {
+            "name": "marketId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Marketid"
+            }
+          },
+          {
+            "name": "metal",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Metal"
+            }
+          },
+          {
+            "name": "fineness",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Fineness"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/QuoteOut"
+                  },
+                  "title": "Response Latest V1 Rates Latest Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/rates/history": {
+      "get": {
+        "tags": [
+          "rates"
+        ],
+        "summary": "Rate History",
+        "operationId": "rate_history_v1_rates_history_get",
+        "parameters": [
+          {
+            "name": "marketId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Marketid"
+            }
+          },
+          {
+            "name": "metal",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Metal"
+            }
+          },
+          {
+            "name": "fineness",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Fineness"
+            }
+          },
+          {
+            "name": "period",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "1d",
+                "7d",
+                "30d",
+                "90d",
+                "1y"
+              ],
+              "type": "string",
+              "default": "30d",
+              "title": "Period"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HistoryPoint"
+                  },
+                  "title": "Response Rate History V1 Rates History Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/rates/compare": {
+      "get": {
+        "tags": [
+          "rates"
+        ],
+        "summary": "Compare",
+        "description": "Like-for-like comparison only: same metal and fineness; tax basis and rate type are\nreturned so clients never compare mismatched quotes (FR-02).",
+        "operationId": "compare_v1_rates_compare_get",
+        "parameters": [
+          {
+            "name": "metal",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Metal"
+            }
+          },
+          {
+            "name": "fineness",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Fineness"
+            }
+          },
+          {
+            "name": "marketIds",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "minItems": 2,
+              "maxItems": 6,
+              "title": "Marketids"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/QuoteOut"
+                  },
+                  "title": "Response Compare V1 Rates Compare Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/rates": {
+      "post": {
+        "tags": [
+          "rates"
+        ],
+        "summary": "Publish Manual Rate",
+        "operationId": "publish_manual_rate_v1_admin_rates_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ManualRateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/calculator-config": {
+      "get": {
+        "tags": [
+          "calculators"
+        ],
+        "summary": "Calculator Config",
+        "operationId": "calculator_config_v1_calculator_config_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/calculations/metal": {
+      "post": {
+        "tags": [
+          "calculators"
+        ],
+        "summary": "Calc Metal",
+        "operationId": "calc_metal_v1_calculations_metal_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MetalCalcIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetalCalcOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/calculations/making": {
+      "post": {
+        "tags": [
+          "calculators"
+        ],
+        "summary": "Calc Making",
+        "operationId": "calc_making_v1_calculations_making_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MakingCalcIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MakingCalcOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/calculations/jewellery": {
+      "post": {
+        "tags": [
+          "calculators"
+        ],
+        "summary": "Calc Jewellery",
+        "operationId": "calc_jewellery_v1_calculations_jewellery_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/JewelleryCalcIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JewelleryCalcOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/calculations": {
+      "get": {
+        "tags": [
+          "calculators"
+        ],
+        "summary": "My Calculations",
+        "operationId": "my_calculations_v1_me_calculations_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "calculators"
+        ],
+        "summary": "Save Calculation",
+        "operationId": "save_calculation_v1_me_calculations_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveCalcIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HistoryPoint": {
+        "properties": {
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "price_per_gram": {
+            "type": "string",
+            "title": "Price Per Gram"
+          }
+        },
+        "type": "object",
+        "required": [
+          "as_of",
+          "price_per_gram"
+        ],
+        "title": "HistoryPoint"
+      },
+      "JewelleryCalcIn": {
+        "properties": {
+          "category": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Category",
+            "default": "gold"
+          },
+          "gross_weight_g": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Gross Weight G"
+          },
+          "metal_lines": {
+            "items": {
+              "$ref": "#/components/schemas/MetalLine"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Metal Lines"
+          },
+          "stone_lines": {
+            "items": {
+              "$ref": "#/components/schemas/StoneLine"
+            },
+            "type": "array",
+            "title": "Stone Lines",
+            "default": []
+          },
+          "making": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Making",
+            "default": "0"
+          },
+          "other_charges": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Other Charges",
+            "default": "0"
+          },
+          "discount": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Discount",
+            "default": "0"
+          },
+          "tax_lines": {
+            "items": {
+              "$ref": "#/components/schemas/TaxLineIn"
+            },
+            "type": "array",
+            "title": "Tax Lines",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "gross_weight_g",
+          "metal_lines"
+        ],
+        "title": "JewelleryCalcIn"
+      },
+      "JewelleryCalcOut": {
+        "properties": {
+          "metal_value": {
+            "type": "string",
+            "title": "Metal Value"
+          },
+          "stone_value": {
+            "type": "string",
+            "title": "Stone Value"
+          },
+          "making": {
+            "type": "string",
+            "title": "Making"
+          },
+          "other_charges": {
+            "type": "string",
+            "title": "Other Charges"
+          },
+          "discount": {
+            "type": "string",
+            "title": "Discount"
+          },
+          "subtotal": {
+            "type": "string",
+            "title": "Subtotal"
+          },
+          "taxes": {
+            "items": {
+              "$ref": "#/components/schemas/TaxLineOut"
+            },
+            "type": "array",
+            "title": "Taxes"
+          },
+          "total": {
+            "type": "string",
+            "title": "Total"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer"
+          },
+          "steps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Steps"
+          }
+        },
+        "type": "object",
+        "required": [
+          "metal_value",
+          "stone_value",
+          "making",
+          "other_charges",
+          "discount",
+          "subtotal",
+          "taxes",
+          "total",
+          "disclaimer",
+          "steps"
+        ],
+        "title": "JewelleryCalcOut"
+      },
+      "LoginIn": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "LoginIn"
+      },
+      "MakingCalcIn": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "enum": [
+              "fixed",
+              "per_gram",
+              "percentage"
+            ],
+            "title": "Method"
+          },
+          "metal_value": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metal Value"
+          },
+          "net_weight_g": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Net Weight G"
+          },
+          "gross_weight_g": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gross Weight G"
+          },
+          "weight_basis": {
+            "type": "string",
+            "enum": [
+              "net",
+              "gross"
+            ],
+            "title": "Weight Basis",
+            "default": "net"
+          },
+          "fixed_amount": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fixed Amount"
+          },
+          "per_gram_fee": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Per Gram Fee"
+          },
+          "percentage": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Percentage"
+          },
+          "wastage_percent": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wastage Percent"
+          },
+          "wastage_basis": {
+            "type": "string",
+            "enum": [
+              "value",
+              "weight"
+            ],
+            "title": "Wastage Basis",
+            "default": "value"
+          },
+          "rate_per_gram": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate Per Gram"
+          },
+          "discount": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Discount",
+            "default": "0"
+          }
+        },
+        "type": "object",
+        "required": [
+          "method"
+        ],
+        "title": "MakingCalcIn"
+      },
+      "MakingCalcOut": {
+        "properties": {
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "making_charge": {
+            "type": "string",
+            "title": "Making Charge"
+          },
+          "wastage_charge": {
+            "type": "string",
+            "title": "Wastage Charge"
+          },
+          "discount": {
+            "type": "string",
+            "title": "Discount"
+          },
+          "total": {
+            "type": "string",
+            "title": "Total"
+          },
+          "steps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Steps"
+          }
+        },
+        "type": "object",
+        "required": [
+          "method",
+          "making_charge",
+          "wastage_charge",
+          "discount",
+          "total",
+          "steps"
+        ],
+        "title": "MakingCalcOut"
+      },
+      "ManualRateIn": {
+        "properties": {
+          "market_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Market Id"
+          },
+          "metal": {
+            "$ref": "#/components/schemas/Metal"
+          },
+          "fineness": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Fineness"
+          },
+          "rate_type": {
+            "$ref": "#/components/schemas/RateType",
+            "default": "indicative"
+          },
+          "currency": {
+            "type": "string",
+            "maxLength": 3,
+            "minLength": 3,
+            "title": "Currency",
+            "default": "INR"
+          },
+          "tax_basis": {
+            "$ref": "#/components/schemas/TaxBasis",
+            "default": "tax_exclusive"
+          },
+          "price": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Price"
+          },
+          "unit": {
+            "$ref": "#/components/schemas/RateUnit",
+            "default": "10g"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 3,
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "market_id",
+          "metal",
+          "fineness",
+          "price",
+          "as_of",
+          "reason"
+        ],
+        "title": "ManualRateIn",
+        "description": "Admin-published manual quote; always labelled manual with a reason (FR-01)."
+      },
+      "MarketOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "timezone": {
+            "type": "string",
+            "title": "Timezone"
+          },
+          "is_regional": {
+            "type": "boolean",
+            "title": "Is Regional"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "name",
+          "country",
+          "state",
+          "city",
+          "timezone",
+          "is_regional"
+        ],
+        "title": "MarketOut"
+      },
+      "MembershipOut": {
+        "properties": {
+          "organisation": {
+            "$ref": "#/components/schemas/OrganisationOut"
+          },
+          "role": {
+            "$ref": "#/components/schemas/OrgRole"
+          }
+        },
+        "type": "object",
+        "required": [
+          "organisation",
+          "role"
+        ],
+        "title": "MembershipOut"
+      },
+      "Metal": {
+        "type": "string",
+        "enum": [
+          "gold",
+          "silver",
+          "platinum"
+        ],
+        "title": "Metal"
+      },
+      "MetalCalcIn": {
+        "properties": {
+          "metal": {
+            "type": "string",
+            "enum": [
+              "gold",
+              "silver",
+              "platinum"
+            ],
+            "title": "Metal",
+            "default": "gold"
+          },
+          "weight": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Weight"
+          },
+          "weight_unit": {
+            "type": "string",
+            "enum": [
+              "g",
+              "10g",
+              "kg",
+              "troy_oz"
+            ],
+            "title": "Weight Unit",
+            "default": "g"
+          },
+          "rate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Rate"
+          },
+          "rate_unit": {
+            "type": "string",
+            "enum": [
+              "g",
+              "10g",
+              "kg",
+              "troy_oz"
+            ],
+            "title": "Rate Unit",
+            "default": "g"
+          },
+          "reference_fineness": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Reference Fineness"
+          },
+          "target_fineness": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Target Fineness"
+          },
+          "rate_source": {
+            "type": "string",
+            "enum": [
+              "feed",
+              "manual"
+            ],
+            "title": "Rate Source",
+            "default": "manual"
+          },
+          "quote_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "weight",
+          "rate",
+          "reference_fineness",
+          "target_fineness"
+        ],
+        "title": "MetalCalcIn"
+      },
+      "MetalCalcOut": {
+        "properties": {
+          "rate_per_gram_reference": {
+            "type": "string",
+            "title": "Rate Per Gram Reference"
+          },
+          "rate_per_gram_target": {
+            "type": "string",
+            "title": "Rate Per Gram Target"
+          },
+          "net_weight_g": {
+            "type": "string",
+            "title": "Net Weight G"
+          },
+          "fine_weight_g": {
+            "type": "string",
+            "title": "Fine Weight G"
+          },
+          "metal_value": {
+            "type": "string",
+            "title": "Metal Value"
+          },
+          "purity_adjusted": {
+            "type": "boolean",
+            "title": "Purity Adjusted"
+          },
+          "rate_source": {
+            "type": "string",
+            "title": "Rate Source"
+          },
+          "steps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Steps"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rate_per_gram_reference",
+          "rate_per_gram_target",
+          "net_weight_g",
+          "fine_weight_g",
+          "metal_value",
+          "purity_adjusted",
+          "rate_source",
+          "steps"
+        ],
+        "title": "MetalCalcOut"
+      },
+      "MetalLine": {
+        "properties": {
+          "metal": {
+            "type": "string",
+            "enum": [
+              "gold",
+              "silver",
+              "platinum"
+            ],
+            "title": "Metal",
+            "default": "gold"
+          },
+          "weight_g": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Weight G"
+          },
+          "fineness": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Fineness"
+          },
+          "rate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Rate"
+          },
+          "rate_unit": {
+            "type": "string",
+            "enum": [
+              "g",
+              "10g",
+              "kg",
+              "troy_oz"
+            ],
+            "title": "Rate Unit",
+            "default": "g"
+          },
+          "reference_fineness": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 1.0,
+            "title": "Reference Fineness"
+          }
+        },
+        "type": "object",
+        "required": [
+          "weight_g",
+          "fineness",
+          "rate",
+          "reference_fineness"
+        ],
+        "title": "MetalLine"
+      },
+      "OrgRole": {
+        "type": "string",
+        "enum": [
+          "owner",
+          "manager",
+          "staff"
+        ],
+        "title": "OrgRole"
+      },
+      "OrganisationIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 160,
+            "minLength": 2,
+            "title": "Name"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          },
+          "country": {
+            "type": "string",
+            "maxLength": 2,
+            "minLength": 2,
+            "title": "Country",
+            "default": "IN"
+          },
+          "erp_product": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(crownlite|crownpro|crownbiz|crown24k)$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Erp Product"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "OrganisationIn"
+      },
+      "OrganisationOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "City"
+          },
+          "state": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "State"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country"
+          },
+          "erp_product": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Erp Product"
+          },
+          "is_verified": {
+            "type": "boolean",
+            "title": "Is Verified"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "city",
+          "state",
+          "country",
+          "erp_product",
+          "is_verified"
+        ],
+        "title": "OrganisationOut"
+      },
+      "PlatformRole": {
+        "type": "string",
+        "enum": [
+          "member",
+          "editor",
+          "moderator",
+          "support",
+          "admin"
+        ],
+        "title": "PlatformRole"
+      },
+      "PreferencesIn": {
+        "properties": {
+          "language": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(en|hi|bn)$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "marketing_consent": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Marketing Consent"
+          },
+          "favourite_market_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Favourite Market Ids"
+          },
+          "default_unit": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(g|10g|kg|troy_oz)$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Default Unit"
+          },
+          "quiet_hours": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quiet Hours"
+          }
+        },
+        "type": "object",
+        "title": "PreferencesIn"
+      },
+      "QuoteOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "market_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Market Id"
+          },
+          "market_code": {
+            "type": "string",
+            "title": "Market Code"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "metal": {
+            "$ref": "#/components/schemas/Metal"
+          },
+          "fineness": {
+            "type": "integer",
+            "title": "Fineness"
+          },
+          "rate_type": {
+            "$ref": "#/components/schemas/RateType"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency"
+          },
+          "tax_basis": {
+            "$ref": "#/components/schemas/TaxBasis"
+          },
+          "price_per_gram": {
+            "type": "string",
+            "title": "Price Per Gram"
+          },
+          "price_per_10g": {
+            "type": "string",
+            "title": "Price Per 10G"
+          },
+          "raw_price": {
+            "type": "string",
+            "title": "Raw Price"
+          },
+          "raw_unit": {
+            "$ref": "#/components/schemas/RateUnit"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "received_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Received At"
+          },
+          "is_manual": {
+            "type": "boolean",
+            "title": "Is Manual"
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "market_id",
+          "market_code",
+          "provider",
+          "metal",
+          "fineness",
+          "rate_type",
+          "currency",
+          "tax_basis",
+          "price_per_gram",
+          "price_per_10g",
+          "raw_price",
+          "raw_unit",
+          "as_of",
+          "received_at",
+          "is_manual",
+          "stale"
+        ],
+        "title": "QuoteOut"
+      },
+      "RateType": {
+        "type": "string",
+        "enum": [
+          "bid",
+          "ask",
+          "indicative"
+        ],
+        "title": "RateType"
+      },
+      "RateUnit": {
+        "type": "string",
+        "enum": [
+          "g",
+          "10g",
+          "kg",
+          "troy_oz"
+        ],
+        "title": "RateUnit"
+      },
+      "RefreshIn": {
+        "properties": {
+          "refresh_token": {
+            "type": "string",
+            "title": "Refresh Token"
+          }
+        },
+        "type": "object",
+        "required": [
+          "refresh_token"
+        ],
+        "title": "RefreshIn"
+      },
+      "RegisterIn": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 8,
+            "title": "Password"
+          },
+          "full_name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Full Name"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 20
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "language": {
+            "type": "string",
+            "pattern": "^(en|hi|bn)$",
+            "title": "Language",
+            "default": "en"
+          },
+          "marketing_consent": {
+            "type": "boolean",
+            "title": "Marketing Consent",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "password",
+          "full_name"
+        ],
+        "title": "RegisterIn"
+      },
+      "SaveCalcIn": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "metal",
+              "making",
+              "jewellery"
+            ],
+            "title": "Kind"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 120
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "request": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Request"
+          },
+          "result": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Result"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "request",
+          "result"
+        ],
+        "title": "SaveCalcIn"
+      },
+      "StoneLine": {
+        "properties": {
+          "description": {
+            "type": "string",
+            "maxLength": 80,
+            "title": "Description",
+            "default": "stone"
+          },
+          "carat": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Carat"
+          },
+          "rate_per_carat": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate Per Carat"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quantity"
+          },
+          "rate_per_piece": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rate Per Piece"
+          },
+          "weight_g": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weight G"
+          }
+        },
+        "type": "object",
+        "title": "StoneLine"
+      },
+      "TaxBasis": {
+        "type": "string",
+        "enum": [
+          "tax_exclusive",
+          "tax_inclusive"
+        ],
+        "title": "TaxBasis"
+      },
+      "TaxLineIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Name"
+          },
+          "rate_percent": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 100.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Rate Percent"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "rate_percent"
+        ],
+        "title": "TaxLineIn"
+      },
+      "TaxLineOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "rate_percent": {
+            "type": "string",
+            "title": "Rate Percent"
+          },
+          "base": {
+            "type": "string",
+            "title": "Base"
+          },
+          "amount": {
+            "type": "string",
+            "title": "Amount"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "rate_percent",
+          "base",
+          "amount"
+        ],
+        "title": "TaxLineOut"
+      },
+      "TokenOut": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token"
+          },
+          "refresh_token": {
+            "type": "string",
+            "title": "Refresh Token"
+          },
+          "token_type": {
+            "type": "string",
+            "title": "Token Type",
+            "default": "bearer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token",
+          "refresh_token"
+        ],
+        "title": "TokenOut"
+      },
+      "UserOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "full_name": {
+            "type": "string",
+            "title": "Full Name"
+          },
+          "phone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Phone"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language"
+          },
+          "platform_role": {
+            "$ref": "#/components/schemas/PlatformRole"
+          },
+          "marketing_consent": {
+            "type": "boolean",
+            "title": "Marketing Consent"
+          },
+          "preferences": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Preferences"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "email",
+          "full_name",
+          "phone",
+          "language",
+          "platform_role",
+          "marketing_consent",
+          "preferences"
+        ],
+        "title": "UserOut"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}
