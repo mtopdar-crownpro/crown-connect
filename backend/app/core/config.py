@@ -9,6 +9,8 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="CC_", env_file=".env", extra="ignore")
 
     env: str = "development"
+    # Public path prefix when served under a shared site, e.g. "/crown" (proxy strips it).
+    root_path: str = ""
     database_url: str = "postgresql+psycopg://crown:crown@localhost:5432/crown"
     jwt_secret: str = "dev-only-secret-change-me-in-every-environment"
     jwt_issuer: str = "crown-connect"

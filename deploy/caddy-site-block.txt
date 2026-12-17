@@ -1,0 +1,5 @@
+# Add INSIDE the existing site block in /etc/caddy/Caddyfile, above any catch-all handler.
+# Serves Crown Connect at https://<existing-site>/crown/ ; strips /crown before proxying.
+handle_path /crown/* {
+	reverse_proxy 127.0.0.1:9100
+}

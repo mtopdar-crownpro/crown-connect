@@ -13,6 +13,7 @@ app = FastAPI(
     title="Crown Connect API",
     version="0.1.0",
     description="One API for the Crown Connect jewellery community app (spec sections 5-7).",
+    root_path=get_settings().root_path,
 )
 app.add_middleware(CORSMiddleware, allow_origins=get_settings().cors_origins,
                    allow_methods=["*"], allow_headers=["*"])
