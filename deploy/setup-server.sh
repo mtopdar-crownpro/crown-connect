@@ -17,9 +17,9 @@ if [ ! -f .env ]; then
   sed -i "s|^CC_CORS_ORIGINS=.*|CC_CORS_ORIGINS=[\"*\"]|" .env
   echo "Created .env with fresh secrets"
 fi
-docker compose up -d --build
+docker compose up -d --build   # API on 127.0.0.1:${CC_API_PORT:-9100}; no public ports
 sleep 8
 docker compose exec -T api uv run --no-dev python -m app.seed
 echo
-echo "Done. Check: curl -k https://localhost/health"
+echo "Done. Check: curl http://127.0.0.1:9100/health"
 echo "Create an admin: docker compose exec api uv run --no-dev python -m app.seed --admin-email you@example.com --admin-password 'StrongPass'"
