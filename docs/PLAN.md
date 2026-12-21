@@ -18,3 +18,8 @@ publishing.
 - [x] Docker and docker-compose for the server
 - [ ] Push to GitHub (waiting for GitHub connection)
 - [ ] Deploy to the cloud server
+
+## Step 2 status
+- [x] Backend for news (FR-06), events (FR-07) and learning videos (FR-14): draft, review, publish,
+  correct and unpublish with history; public lists and filters; saved items; own video progress
+- [ ] Event-change and cancellation notices to members who saved an event (needs the notification inbox)
