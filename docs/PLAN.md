@@ -18,3 +18,6 @@ publishing.
 - [x] Docker and docker-compose for the server
 - [ ] Push to GitHub (waiting for GitHub connection)
 - [ ] Deploy to the cloud server
+
+## Step 2 status
+- [x] Rate alerts and notification inbox (FR-13), with push behind a stub sender
