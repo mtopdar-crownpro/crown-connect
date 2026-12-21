@@ -1,6 +1,8 @@
 import uuid
+from typing import Self
+from zoneinfo import ZoneInfo
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, model_validator
 
 from app.models.identity import OrgRole, PlatformRole
 
@@ -41,12 +43,32 @@ class UserOut(BaseModel):
     preferences: dict
 
 
+class QuietHours(BaseModel):
+    """Local time window in which push is held back; may span midnight (FR-13)."""
+
+    start: str = Field(pattern=r"^([01]\d|2[0-3]):[0-5]\d$", examples=["22:00"])
+    end: str = Field(pattern=r"^([01]\d|2[0-3]):[0-5]\d$", examples=["07:00"])
+    timezone: str = "Asia/Kolkata"
+
+    @model_validator(mode="after")
+    def _check(self) -> Self:
+        if self.start == self.end:
+            raise ValueError("start and end must differ")
+        try:
+            ZoneInfo(self.timezone)
+        except (KeyError, OSError) as exc:
+            raise ValueError("Unknown timezone") from exc
+        return self
+
+
 class PreferencesIn(BaseModel):
     language: str | None = Field(default=None, pattern="^(en|hi|bn)$")
     marketing_consent: bool | None = None
     favourite_market_ids: list[uuid.UUID] | None = None
     default_unit: str | None = Field(default=None, pattern="^(g|10g|kg|troy_oz)$")
-    quiet_hours: dict | None = None
+    quiet_hours: QuietHours | None = None
+    # False unsubscribes from all push except security messages. The inbox is unaffected.
+    push_enabled: bool | None = None
 
 
 class OrganisationIn(BaseModel):

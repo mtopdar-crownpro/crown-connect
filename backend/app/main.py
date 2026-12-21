@@ -4,7 +4,7 @@ from fastapi import APIRouter, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 
-from app.api import auth, calculations, rates
+from app.api import alerts, auth, calculations, notifications, rates
 from app.core.config import get_settings
 from app.core.db import SessionLocal
 from app.core.errors import install_error_handlers
@@ -37,6 +37,7 @@ def health():
 
 
 v1 = APIRouter(prefix="/v1")
-for r in (auth.router, rates.router, calculations.router):
+for r in (auth.router, rates.router, calculations.router, alerts.router,
+          notifications.router):
     v1.include_router(r)
 app.include_router(v1)

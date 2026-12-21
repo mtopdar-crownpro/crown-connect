@@ -48,5 +48,8 @@ Tests encode the acceptance criteria from the requirements document (for example
 
 - **Rates are sample data** from the `SAMPLE` provider until a licensed feed is contracted (spec 10.6).
   Admins can publish manual rates, always labelled manual with a reason.
+- **Push notifications** go to a stub that only logs. Alerts always reach the in-app inbox. To go
+  live, implement `PushSender` in `backend/app/services/notifications.py`, use it in
+  `app/worker.py`, and run `python -m app.worker` as a service.
 - **ERP connectors** will be mock adapters behind the canonical contract (spec 5.2) until each
   product's API is confirmed.

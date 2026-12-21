@@ -67,6 +67,10 @@ def ingest_quote(db: Session, provider: RateProvider, market: Market, data: dict
     )
     db.add(quote)
     db.flush()
+    # Same transaction as the quote, so a stored quote is never left unevaluated (FR-13).
+    from app.services.alerts import evaluate_quote  # alerts depends on this module
+
+    evaluate_quote(db, quote)
     return IngestResult(quote, True)
 
 
