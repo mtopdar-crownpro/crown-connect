@@ -183,7 +183,7 @@
   "metalWeightG": "Metal weight (g)",
   "charges": "Charges and tax",
   "makingAmount": "Making charge (₹), optional",
-  "otherCharges": "Other charges, including wastage (₹), optional",
+  "otherCharges": "Other, incl. wastage (₹), optional",
   "discountAmount": "Discount (₹), optional",
   "tax": "Tax",
   "noTax": "No tax",
