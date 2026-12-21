@@ -1,7 +1,8 @@
 """Seed reference data for development and demos.
 
 Rates created here come from the SAMPLE provider and are labelled as sample data. Replace the
-provider with a licensed feed before any public launch (spec 10.6).
+provider with a licensed feed before any public launch (spec 10.6). News, events and videos are
+invented samples labelled [SAMPLE].
 
 Usage:  python -m app.seed [--admin-email you@example.com --admin-password ...]
 """
@@ -17,6 +18,7 @@ from app.core.db import SessionLocal
 from app.core.security import hash_password
 from app.models.identity import PlatformRole, User
 from app.models.market import Market, RateProvider
+from app.seed_content import seed_content
 from app.services.rates import ingest_quote
 
 MARKETS = [
@@ -65,6 +67,7 @@ def seed(admin_email: str | None, admin_password: str | None, days: int = 30) ->
                             "price": (ppg * 10).quantize(Decimal("0.01")), "unit": "10g",
                             "as_of": now - timedelta(days=d),
                         })
+        seed_content(db)
         if admin_email and admin_password:
             u = db.scalar(select(User).where(User.email == admin_email.lower()))
             if not u:

@@ -35,3 +35,10 @@ def register(client, email="a@example.com"):
                                                "full_name": "Test User"})
     assert r.status_code == 201, r.text
     return {"Authorization": f"Bearer {r.json()['access_token']}"}
+
+
+@pytest.fixture
+def desk(client, db):
+    from tests.content_helpers import Desk
+
+    return Desk(client, db)

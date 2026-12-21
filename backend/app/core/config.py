@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -19,6 +20,11 @@ class Settings(BaseSettings):
     cors_origins: list[str] = ["*"]
     # Rates older than this are shown as stale (FR-01, proposed 5 min for intraday feeds).
     intraday_stale_seconds: int = 300
+    # News, events and videos need a second person to approve them (spec SEC-07). Turn this on
+    # only while one person runs the desk; each such approval is marked in the audit history.
+    allow_self_review: bool = False
+    # Share of a video that must be reached before it counts as completed (FR-14).
+    learning_completion_percent: int = Field(default=90, ge=1, le=100)
 
 
 @lru_cache

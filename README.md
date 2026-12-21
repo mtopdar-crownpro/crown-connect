@@ -44,7 +44,16 @@ cd backend && uv run pytest
 Tests encode the acceptance criteria from the requirements document (for example FR-03: 10 g of
 916 at INR 7,000/g pure = INR 64,120).
 
+## News, events and learning videos
+
+Editors and moderators work through `/v1/admin/content`, `/v1/admin/events` and `/v1/admin/learning`:
+create, submit, review, publish, correct and unpublish, with a history for each item. A second person
+must approve every version. While only one person runs the desk, set `CC_ALLOW_SELF_REVIEW=true`; those
+approvals are marked in the history. Corrections to a live item stay hidden until approved.
+
 ## Important limits right now
+
+- **News, events and videos are invented samples** titled `[SAMPLE]`; the sample video links do not play.
 
 - **Rates are sample data** from the `SAMPLE` provider until a licensed feed is contracted (spec 10.6).
   Admins can publish manual rates, always labelled manual with a reason.
