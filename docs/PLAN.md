@@ -18,3 +18,9 @@ publishing.
 - [x] Docker and docker-compose for the server
 - [ ] Push to GitHub (waiting for GitHub connection)
 - [ ] Deploy to the cloud server
+
+## Step 2 status
+- [x] Flutter app: sign-in, rates with history, three calculators, English and Hindi
+- [ ] Regional comparison and favourite markets, saved calculations
+- [ ] Alerts, news, events, learning, directory, ERP enquiry form
+- [ ] Admin console

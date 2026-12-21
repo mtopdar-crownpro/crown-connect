@@ -10,7 +10,7 @@ Requirements Document* (FR-01 to FR-15).
 | --- | --- |
 | `backend/` | FastAPI API (Python 3.12+), PostgreSQL, Alembic migrations |
 | `contracts/openapi.json` | Generated API contract shared by every client |
-| `apps/mobile/` | Flutter app for Android, iOS and web (coming in step 2) |
+| `apps/mobile/` | Flutter app for Android, iOS and web ([how to run it](apps/mobile/README.md)) |
 | `apps/admin/` | React/TypeScript admin console (coming in step 2) |
 | `docs/` | Build plan and decisions |
 

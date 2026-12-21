@@ -1,0 +1,214 @@
+{
+  "@@locale": "en",
+  "appTitle": "Crown Connect",
+  "languageName": "English",
+  "language": "Language",
+  "navRates": "Rates",
+  "navCalculators": "Calculators",
+  "navAccount": "Account",
+  "retry": "Try again",
+  "refresh": "Refresh",
+  "loading": "Loading",
+  "errOffline": "Can't reach Crown Connect. Check your connection and try again.",
+  "errServer": "Something went wrong at our end. Try again in a little while.",
+  "errForbidden": "Your account doesn't have access to this.",
+  "errSignInAgain": "Your session has ended. Sign in again.",
+  "errCheckInput": "Some details weren't accepted. Check them and try again.",
+  "market": "Market",
+  "metalGold": "Gold",
+  "metalSilver": "Silver",
+  "metalPlatinum": "Platinum",
+  "per10g": "per 10 g",
+  "perGramPrice": "{price} per g",
+  "@perGramPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "rateBid": "Bid",
+  "rateAsk": "Ask",
+  "rateIndicative": "Indicative",
+  "taxExclusive": "Excl. tax",
+  "taxInclusive": "Incl. tax",
+  "sourceLine": "Source: {source}",
+  "@sourceLine": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "asOfLine": "As of {time}",
+  "@asOfLine": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sampleBadge": "Sample data",
+  "sampleBanner": "These are sample rates, not live market prices. Don't use them for buying or selling.",
+  "manualBadge": "Manual",
+  "staleBadge": "Stale",
+  "staleHint": "This rate is older than its source should allow.",
+  "refreshFailed": "Couldn't update. Showing rates fetched at {time}.",
+  "@refreshFailed": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "noRates": "No rate is available for this market.",
+  "ratesNote": "Rates are for reference only, not an offer to buy or sell.",
+  "viewHistory": "View history",
+  "historyTitle": "Rate history",
+  "historyUnit": "Price in ₹ per gram",
+  "period1d": "1 day",
+  "period7d": "7 days",
+  "period30d": "30 days",
+  "period90d": "90 days",
+  "period1y": "1 year",
+  "highest": "Highest",
+  "lowest": "Lowest",
+  "latest": "Latest",
+  "noHistory": "No rates were recorded in this period.",
+  "allValues": "All values",
+  "calcMetal": "Metal value",
+  "calcMaking": "Making charge",
+  "calcJewellery": "Jewellery price",
+  "metal": "Metal",
+  "weight": "Weight",
+  "unit": "Unit",
+  "unitG": "g",
+  "unit10g": "10 g",
+  "unitKg": "kg",
+  "unitTroyOz": "troy oz",
+  "rateSource": "Rate source",
+  "manualRate": "Manual rate",
+  "rate": "Rate (₹)",
+  "rateUnit": "Rate is per",
+  "rateFineness": "Purity the rate is for",
+  "finenessHint": "Parts per 1000",
+  "itemFineness": "Purity of the item",
+  "commonPurities": "Common purities",
+  "rateOutdated": "This market rate is stale or has been replaced. Pick the latest one.",
+  "calculate": "Calculate",
+  "required": "Required",
+  "enterPositive": "Enter a number above 0",
+  "enterNumber": "Enter a number, 0 or more",
+  "enterFineness": "Enter a whole number from 1 to 1000",
+  "enterPercent": "Enter a number from 0 to 100",
+  "ratePerGramUsed": "Rate used, per g",
+  "netWeight": "Net weight",
+  "fineWeight": "Fine metal weight",
+  "grams": "{value} g",
+  "@grams": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "usedMarketRate": "Market rate: {source}, {market}, as of {time}",
+  "@usedMarketRate": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "market": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "usedManualRate": "Rate entered manually",
+  "howCalculated": "How this was calculated",
+  "estimateOnly": "Indicative estimate only. Not a quotation or invoice; the final price and tax are set at billing.",
+  "makingMethod": "Making charge method",
+  "methodPercentage": "% of metal value",
+  "methodPerGram": "Per gram",
+  "methodFixed": "Fixed amount",
+  "metalValueInput": "Metal value (₹)",
+  "percentage": "Making (%)",
+  "perGramFee": "Making per gram (₹)",
+  "fixedAmount": "Making amount (₹)",
+  "weightBasis": "Charge on",
+  "basisNet": "Net weight",
+  "basisGross": "Gross weight",
+  "netWeightG": "Net weight (g)",
+  "grossWeightG": "Gross weight (g)",
+  "wastagePercent": "Wastage (%), optional",
+  "wastageBasis": "Wastage on",
+  "basisValue": "Metal value",
+  "basisWeight": "Weight",
+  "metalRatePerGram": "Metal rate per gram (₹)",
+  "discountOnMaking": "Discount on making (₹), optional",
+  "wastage": "Wastage",
+  "discount": "Discount",
+  "total": "Total",
+  "metals": "Metals",
+  "metalNumber": "Metal {number}",
+  "@metalNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "addMetal": "Add metal",
+  "stones": "Stones",
+  "stoneNumber": "Stone {number}",
+  "@stoneNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "addStone": "Add stone",
+  "remove": "Remove",
+  "pricedBy": "Priced by",
+  "byCarat": "Carat",
+  "byPiece": "Piece",
+  "carats": "Weight (carat)",
+  "ratePerCarat": "Rate per carat (₹)",
+  "pieces": "Number of pieces",
+  "ratePerPiece": "Rate per piece (₹)",
+  "stoneWeightG": "Total stone weight (g), optional",
+  "metalWeightG": "Metal weight (g)",
+  "charges": "Charges and tax",
+  "makingAmount": "Making charge (₹), optional",
+  "otherCharges": "Other charges, including wastage (₹), optional",
+  "discountAmount": "Discount (₹), optional",
+  "tax": "Tax",
+  "noTax": "No tax",
+  "taxVerify": "Check that this tax rate is right for your sale before using it.",
+  "other": "Other charges",
+  "subtotal": "Subtotal before tax",
+  "errMetalOverGross": "Metal weight can't be more than the gross weight.",
+  "errStonesOverGross": "Metal and stones together can't weigh more than the gross weight.",
+  "errDiscountTooBig": "The discount can't be more than the price before discount.",
+  "errNetOverGross": "Net weight can't be more than the gross weight.",
+  "signIn": "Sign in",
+  "register": "Create account",
+  "accountIntro": "Rates and calculators work without an account.",
+  "email": "Email",
+  "password": "Password",
+  "passwordHint": "At least 8 characters",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "fullName": "Full name",
+  "phoneOptional": "Phone, optional",
+  "marketingConsent": "Send me news and offers from Crown Connect",
+  "enterEmail": "Enter a valid email address",
+  "enterPassword8": "Use at least 8 characters",
+  "errCredentials": "Email or password is incorrect.",
+  "errAccountExists": "An account with this email already exists. Sign in instead.",
+  "signOut": "Sign out",
+  "accountUnavailable": "You're signed in, but your account couldn't be loaded."
+}
